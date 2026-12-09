@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this in teaching, a paper or a report, please cite it as below."
+title: "qualitykit"
+abstract: "Small, tested Python functions for quality engineering: Cp/Cpk, control charts, Western Electric rules, Gage R&R (ANOVA and AIAG), uncertainty budgets, OEE, FMEA."
+type: software
+authors:
+  - family-names: Koryakin
+    given-names: Omar
+repository-code: "https://github.com/Omar-Koryakin/qualitykit"
+url: "https://omar-koryakin.github.io"
+license: MIT
+date-released: "2026-12-09"
