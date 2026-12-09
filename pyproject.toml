@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qualitykit"
+version = "0.1.0"
+description = "Small, tested functions for quality engineering: Cpk, control charts, Gage R&R, uncertainty budgets, OEE, FMEA."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Omar Koryakin"}]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.8"]
+keywords = ["quality", "spc", "cpk", "gage r&r", "msa", "six sigma", "metrology", "manufacturing"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Scientific/Engineering", "Intended Audience :: Manufacturing"]
+
+[project.urls]
+Homepage = "https://github.com/Omar-Koryakin/qualitykit"
+"Free calculators" = "https://omar-koryakin.github.io/tools/"
+
+[project.optional-dependencies]
+test = ["pytest", "pandas", "statsmodels"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
