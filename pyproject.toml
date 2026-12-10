@@ -9,7 +9,7 @@ description = "Small, tested functions for quality engineering: Cpk, control cha
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Omar Koryakin"}]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = ["numpy>=1.22", "scipy>=1.8"]
 keywords = ["quality", "quality engineering", "spc", "statistical process control", "control chart", "cpk", "process capability", "gage r&r", "msa", "measurement uncertainty", "six sigma", "lean", "oee", "fmea", "metrology", "manufacturing"]
 classifiers = [
@@ -21,11 +21,11 @@ classifiers = [
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Scientific/Engineering",
   "Topic :: Scientific/Engineering :: Mathematics",
   "Topic :: Education",
