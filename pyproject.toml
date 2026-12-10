@@ -11,7 +11,7 @@ license = {text = "MIT"}
 authors = [{name = "Omar Koryakin"}]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.22", "scipy>=1.8"]
-keywords = ["quality", "quality engineering", "spc", "statistical process control", "control chart", "cpk", "process capability", "gage r&r", "msa", "measurement uncertainty", "six sigma", "lean", "oee", "fmea", "metrology", "manufacturing"]
+keywords = ["quality", "quality engineering", "spc", "statistical process control", "control chart", "p chart", "acceptance sampling", "oc curve", "cpk", "process capability", "gage r&r", "msa", "measurement uncertainty", "six sigma", "lean", "oee", "fmea", "metrology", "manufacturing"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Manufacturing",
