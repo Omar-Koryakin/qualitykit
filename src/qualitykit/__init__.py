@@ -13,4 +13,4 @@ from .lean import oee, takt_time, rolled_throughput_yield, sigma_level, pareto, 
 __all__ = ["capability", "imr_limits", "xbar_r_limits", "western_electric", "gage_rr_anova",
            "gage_rr_average_range", "uncertainty_budget", "oee", "takt_time",
            "rolled_throughput_yield", "sigma_level", "pareto", "fmea_rank"]
-__version__ = "0.1.0"
+__version__ = "0.1.1"

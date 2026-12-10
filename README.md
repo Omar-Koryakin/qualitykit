@@ -1,5 +1,7 @@
 # qualitykit
 
+[![PyPI](https://img.shields.io/pypi/v/qualitykit)](https://pypi.org/project/qualitykit/) [![Python](https://img.shields.io/pypi/pyversions/qualitykit)](https://pypi.org/project/qualitykit/) [![tests](https://github.com/Omar-Koryakin/qualitykit/actions/workflows/tests.yml/badge.svg)](https://github.com/Omar-Koryakin/qualitykit/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/Omar-Koryakin/qualitykit/blob/main/LICENSE)
+
 Small, tested Python functions for everyday quality engineering.
 
 I'm a quality manager in manufacturing. Most quality maths is short, but it's easy to get a constant or a divisor wrong, and the big statistics packages make you dig for it. This library collects the calculations I use most, each checked by a test against a hand calculation or an independent library.
@@ -17,7 +19,7 @@ Only NumPy and SciPy are needed.
 ## Install
 
 ```bash
-pip install git+https://github.com/Omar-Koryakin/qualitykit
+pip install qualitykit
 ```
 
 ## Quick tour
@@ -38,7 +40,7 @@ qk.uncertainty_budget([("calibration (k=2)", 1.2, "k2"),
                        ("repeatability", 0.8, "std")], tolerance=10)   # u_c, U (k=2), TUR
 ```
 
-Run `python examples/quick_tour.py` for a full example.
+Run [`examples/quick_tour.py`](https://github.com/Omar-Koryakin/qualitykit/blob/main/examples/quick_tour.py) for a full example. For real data to try it on, the free [Brightline dataset on Kaggle](https://www.kaggle.com/datasets/omarkoryakin/brightline-manufacturing-sales-and-quality-data) has brake-disc thickness checks, a Gage R&R study and machine weeks for OEE.
 
 ## Notes on the methods
 
@@ -61,6 +63,8 @@ The Gage R&R test compares the result with an ANOVA from `statsmodels`; the othe
 - [Free online calculators](https://omar-koryakin.github.io/tools/) for Cpk, Gage R&R, control charts, uncertainty, FMEA and more
 - [Free Excel templates](https://omar-koryakin.github.io/templates.html): PFMEA, Gage R&R, I-MR, Cpk, Pareto, 8D
 - [Awesome Quality Engineering](https://github.com/Omar-Koryakin/awesome-quality-engineering): a curated list of free resources
+
+If you want the methods explained step by step, I teach them in [Statistics & Probability for Data Science & Business](https://www.udemy.com/course/statistics-probability-from-zero-real-life-examples/?referralCode=B4E03C5D83E52D935283) and [Metrology for Professionals](https://www.udemy.com/course/metrology-for-professionals-precision-in-manufacturing/?referralCode=4A83EEA2304A4C4B6311).
 
 ## License
 

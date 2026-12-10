@@ -4,19 +4,41 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qualitykit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Small, tested functions for quality engineering: Cpk, control charts, Gage R&R, uncertainty budgets, OEE, FMEA."
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Omar Koryakin"}]
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.22", "scipy>=1.8"]
-keywords = ["quality", "spc", "cpk", "gage r&r", "msa", "six sigma", "metrology", "manufacturing"]
-classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Scientific/Engineering", "Intended Audience :: Manufacturing"]
+keywords = ["quality", "quality engineering", "spc", "statistical process control", "control chart", "cpk", "process capability", "gage r&r", "msa", "measurement uncertainty", "six sigma", "lean", "oee", "fmea", "metrology", "manufacturing"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Manufacturing",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Education",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Education",
+]
 
 [project.urls]
-Homepage = "https://github.com/Omar-Koryakin/qualitykit"
+Homepage = "https://omar-koryakin.github.io/"
+Source = "https://github.com/Omar-Koryakin/qualitykit"
+Issues = "https://github.com/Omar-Koryakin/qualitykit/issues"
+Changelog = "https://github.com/Omar-Koryakin/qualitykit/releases"
 "Free calculators" = "https://omar-koryakin.github.io/tools/"
+"Excel templates" = "https://omar-koryakin.github.io/templates.html"
+"Practice dataset (Kaggle)" = "https://www.kaggle.com/datasets/omarkoryakin/brightline-manufacturing-sales-and-quality-data"
 
 [project.optional-dependencies]
 test = ["pytest", "pandas", "statsmodels"]
