@@ -66,6 +66,7 @@ The Gage R&R test compares the result with an ANOVA from `statsmodels`; the othe
 
 ## Related
 
+- [Cpk and control charts in Python](https://omar-koryakin.github.io/cpk-in-python.html): worked examples of every function with real output
 - [Free online calculators](https://omar-koryakin.github.io/tools/) for Cpk, Gage R&R, control charts, uncertainty, FMEA and more
 - [Free Excel templates](https://omar-koryakin.github.io/templates.html): PFMEA, Gage R&R, I-MR, Cpk, Pareto, 8D
 - [Awesome Quality Engineering](https://github.com/Omar-Koryakin/awesome-quality-engineering): a curated list of free resources
