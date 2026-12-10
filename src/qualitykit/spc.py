@@ -1,6 +1,7 @@
 from ._util import plain
 import numpy as np
 from .constants import A2, D3, D4
+from scipy.special import gammaln
 
 
 def imr_limits(x):
@@ -39,3 +40,23 @@ def western_electric(x, center, sigma):
             if len(w5) == 5 and (w5 > 1).sum() >= 4 and z[i] * side > 1: hits[3].append(i)
             if len(w8) == 8 and (w8 > 0).all(): hits[4].append(i)
     return {k: sorted(set(v)) for k, v in hits.items()}
+
+
+def c4(n):
+    """Bias constant c4 for the sample standard deviation, any n of 2 or more."""
+    return float(np.sqrt(2 / (n - 1)) * np.exp(gammaln(n / 2) - gammaln((n - 1) / 2)))
+
+
+def xbar_s_limits(subgroups):
+    """X-bar and S chart limits from a 2-D array (one row per subgroup, equal size, best for n above 10).
+
+    A3, B3 and B4 are computed from c4, so any subgroup size works.
+    """
+    s = np.asarray(subgroups, dtype=float); n = s.shape[1]
+    xbar, sd = s.mean(1), s.std(1, ddof=1)
+    xbb, sbar, k = xbar.mean(), sd.mean(), c4(n)
+    a3, w = 3 / (k * np.sqrt(n)), 3 * np.sqrt(1 - k * k) / k
+    return plain({"xbar_center": xbb, "xbar_ucl": xbb + a3 * sbar, "xbar_lcl": xbb - a3 * sbar,
+                  "s_center": sbar, "s_ucl": (1 + w) * sbar, "s_lcl": max(0.0, 1 - w) * sbar,
+                  "sigma": sbar / k, "A3": a3, "B3": max(0.0, 1 - w), "B4": 1 + w,
+                  "out_of_control": np.where((xbar > xbb + a3 * sbar) | (xbar < xbb - a3 * sbar))[0].tolist()})

@@ -108,3 +108,46 @@ def test_lean_helpers():
     assert [r[0] for r in rows] == ["c", "b", "a"] and rows[-1][3] == pytest.approx(1)
     f = qk.fmea_rank([("x", 7, 4, 5), ("y", 9, 2, 7)])
     assert f[0]["name"] == "x" and f[1]["severity_flag"]
+
+
+def test_xbar_s_matches_published_constants():
+    # ASTM / AIAG tables: n=5 A3 1.427 B3 0 B4 2.089 c4 0.9400; n=25 A3 0.606 B3 0.565 B4 1.435
+    s = RNG.normal(0, 1, size=(20, 5))
+    r = qk.xbar_s_limits(s)
+    assert qk.c4(5) == pytest.approx(0.9400, abs=5e-5)
+    assert r["A3"] == pytest.approx(1.427, abs=5e-4) and r["B3"] == 0 and r["B4"] == pytest.approx(2.089, abs=5e-4)
+    r25 = qk.xbar_s_limits(RNG.normal(0, 1, size=(10, 25)))
+    assert (r25["A3"], r25["B3"], r25["B4"]) == pytest.approx((0.606, 0.565, 1.435), abs=5e-4)
+
+
+def test_p_chart_by_hand():
+    d, n = [4, 6, 3, 18], [200, 250, 150, 200]
+    r = qk.p_chart(d, n)
+    pbar = 31 / 800
+    assert r["center"] == pytest.approx(pbar)
+    assert r["ucl"][0] == pytest.approx(pbar + 3 * math.sqrt(pbar * (1 - pbar) / 200))
+    assert r["out_of_control"] == [3]           # 18/200 = 0.09 is above its UCL of 0.0797
+
+
+def test_np_c_u_charts_by_hand():
+    r = qk.np_chart([3, 5, 4, 2, 6], 100)
+    assert r["center"] == pytest.approx(4.0) and r["ucl"] == pytest.approx(4 + 3 * math.sqrt(4 * 0.96))
+    c = qk.c_chart([2, 4, 3, 5, 1, 15])
+    assert c["center"] == pytest.approx(5.0) and c["ucl"] == pytest.approx(5 + 3 * math.sqrt(5)) and c["out_of_control"] == [5]
+    u = qk.u_chart([10, 12, 30], [5, 6, 5])
+    assert u["center"] == pytest.approx(52 / 16) and u["ucl"][1] == pytest.approx(52 / 16 + 3 * math.sqrt(52 / 16 / 6))
+
+
+def test_two_proportion_matches_statsmodels():
+    from statsmodels.stats.proportion import proportions_ztest
+    r = qk.two_proportion_test(120, 3000, 80, 3200)
+    z, p = proportions_ztest([120, 80], [3000, 3200])
+    assert r["z"] == pytest.approx(z) and r["p_value"] == pytest.approx(p)
+    assert r["ci_low"] < r["difference"] < r["ci_high"]
+
+
+def test_sampling_plan_n50_c1():
+    # same numbers as the site's OC curve calculator: 0.72% accepted 95% of the time, LTPD 7.56%
+    r = qk.sampling_plan(50, 1)
+    assert r["p_at_95_accept"] == pytest.approx(0.0072, abs=5e-5) and r["ltpd"] == pytest.approx(0.0756, abs=5e-5)
+    assert qk.oc_curve(50, 1, 0.0) == pytest.approx(1.0)

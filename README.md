@@ -9,7 +9,9 @@ I'm a quality manager in manufacturing. Most quality maths is short, but it's ea
 | Area | Functions |
 |---|---|
 | Capability | `capability`: Cp, Cpk, Pp, Ppk, ppm out of spec (subgroups or individuals, one-sided specs) |
-| SPC | `imr_limits`, `xbar_r_limits`, `western_electric` (rules 1 to 4) |
+| SPC, variables | `imr_limits`, `xbar_r_limits`, `xbar_s_limits` (A3, B3, B4 from `c4`, any subgroup size), `western_electric` (rules 1 to 4) |
+| SPC, attributes | `p_chart` (limits move with sample size), `np_chart`, `c_chart`, `u_chart` |
+| Tests and sampling | `two_proportion_test` (did the change really cut scrap?), `oc_curve`, `sampling_plan` (95% acceptance point and LTPD of an n, c plan) |
 | Measurement systems | `gage_rr_anova` (two-way ANOVA with interaction), `gage_rr_average_range` (AIAG constants) |
 | Metrology | `uncertainty_budget` (GUM style: std, k2, rectangular, triangular, U-shaped; TUR) |
 | Lean and Six Sigma | `oee`, `takt_time`, `rolled_throughput_yield`, `sigma_level`, `pareto`, `fmea_rank` |
@@ -34,6 +36,10 @@ qk.xbar_r_limits(discs)                        # centre lines, limits, out-of-co
 
 # gauge[operator][part][trial]
 qk.gage_rr_anova(gauge, tolerance=0.10)        # pct_grr_study, pct_grr_tolerance, ndc, variance components
+
+qk.p_chart([4, 6, 3, 18], [200, 250, 150, 200])        # fraction defective, limits per sample, out-of-control samples
+qk.two_proportion_test(120, 3000, 80, 3200)            # z, p-value, CI of the difference
+qk.sampling_plan(50, 1)                                # p accepted 95% of the time 0.72%, LTPD 7.56%
 
 qk.uncertainty_budget([("calibration (k=2)", 1.2, "k2"),
                        ("resolution", 0.5, "rect"),
